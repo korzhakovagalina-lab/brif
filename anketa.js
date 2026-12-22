@@ -12,7 +12,7 @@ async function start(){
   if(!kod)return stop('Ссылка неполная. Откройте её целиком, как прислали, или попросите прислать ещё раз.');
   try{
     const kl=await crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',enc.encode('c:'+kod)),'AES-GCM',false,['decrypt']);
-    const r=await fetch(''+(await hex('f:'+kod)).slice(0,12)+'.bin?v=162e6cc6');if(!r.ok)throw new Error('set');
+    const r=await fetch(''+(await hex('f:'+kod)).slice(0,12)+'.bin?v=fbdc5134');if(!r.ok)throw new Error('set');
     const b=new Uint8Array(await r.arrayBuffer());
     let raw;try{raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},kl,b.slice(12))}catch{return stop('Ссылка не подходит. Проверьте, что она скопирована целиком.')}
     B=JSON.parse(new TextDecoder().decode(raw));
@@ -55,7 +55,7 @@ function status(){const e=$('.st');if(!e)return;const zh=Object.keys(P).length>0
 addEventListener('beforeunload',e=>{if(Object.keys(P).length){slat();e.preventDefault()}});
 /* ---------- описание полей: что и под каким именем уходит в таблицу ---------- */
 const META={};
-const podp=fs=>fs.map(f=>[f.k,f.k==='c'&&!f.l?'':f.l||'']);
+const podp=fs=>fs.map(f=>[f.k,/^Выберите/.test(f.l||'')?'':f.l||'']);
 const najti=k=>{for(const s of B.sec)for(const i of s.it)if(k.startsWith(i.id+'.'))return META[k]={s:s.t,n:i.n,q:'',f:[[ 'a',i.name.l],...podp(i.f)]};return{s:'',q:k,f:[['c','']]}};
 function opis(){
   for(const s of B.sec){META['st.'+s.id.replace('.','_')]={s:s.t,q:'Раздел заполнен',f:[['c','']]};
