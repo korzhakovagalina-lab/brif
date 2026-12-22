@@ -12,7 +12,7 @@ async function start(){
   if(!kod)return stop('Ссылка неполная. Откройте её целиком, как прислали, или попросите прислать ещё раз.');
   try{
     const kl=await crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',enc.encode('c:'+kod)),'AES-GCM',false,['decrypt']);
-    const r=await fetch(''+(await hex('f:'+kod)).slice(0,12)+'.bin?v=0366c194');if(!r.ok)throw new Error('set');
+    const r=await fetch(''+(await hex('f:'+kod)).slice(0,12)+'.bin?v=df80c916');if(!r.ok)throw new Error('set');
     const b=new Uint8Array(await r.arrayBuffer());
     let raw;try{raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},kl,b.slice(12))}catch{return stop('Ссылка не подходит. Проверьте, что она скопирована целиком.')}
     B=JSON.parse(new TextDecoder().decode(raw));
@@ -80,7 +80,7 @@ function svod(k){const a=A[k]||{},m=META[k]||najti(k);if(has(a.z))return a.z;con
 /* ---------- рисуем ---------- */
 function karkas(){opis();app.innerHTML=`<header class="shap"><div><b>${E(B.title)}</b><span class="st" role="status"></span></div></header><div class="setka"><button class="menu" aria-expanded="false" aria-controls="razd"><span></span><span></span></button><nav id="razd" aria-label="Разделы анкеты">${B.sec.map(s=>`<button data-go="${s.id}"><span>${E(s.m)}</span><span class="sch"></span></button>`).join('')}<button data-go="itog"><span>Проверить и закончить</span></button></nav><main tabindex="-1"></main></div>`;status()}
 const vid=(f,a)=>!f.if||[].concat(a[f.if[0]]||[]).includes(f.if[1]);
-function pole(k,f,def){const a=A[k]||{},v=a[f.k]??(def&&def[f.k])??'',id=k+'-'+f.k;if(!vid(f,a))return'';
+function pole(k,f,def){const a=A[k]||{},v=a[f.k]??def?.[f.k]??'',id=k+'-'+f.k;if(!vid(f,a))return'';
   if(f.t==='one'||f.t==='many'){const on=[].concat(v||[]);return`<div class="gr" role="group" aria-label="${E(f.l||'Варианты ответа')}">${f.l?`<span class="lb">${E(f.l)}</span>`:''}<div class="kn ${f.t==='many'?'mn':''}">${f.o.map((o,j)=>`<button type="button" data-v="${E(id)}" data-j="${j}" aria-pressed="${on.includes(o)}">${E(o)}</button>`).join('')}</div><p class="osh" hidden role="alert"></p></div>`}
   const l=f.l?`<span class="lb">${E(f.l)}</span>`:'',at=`data-t="${E(id)}" ${f.l?'':'aria-label="Ответ"'} autocomplete="off"`;
   return`<label class="pole">${l}${f.t==='long'?`<textarea rows="${f.l?1:3}" maxlength="4000" ${at}>${E(v)}</textarea>`:`<input type="${f.t==='date'?'date':f.t==='link'?'url':'text'}" ${f.t==='link'?'inputmode="url" placeholder="https://"':''} maxlength="2000" value="${E(v)}" ${at}>`}${f.t==='link'?`<span class="osh" hidden>Похоже, это не ссылка. Она начинается с https://</span>`:''}</label>`}
