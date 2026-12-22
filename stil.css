@@ -63,3 +63,4 @@ main[inert]{opacity:.5}.kak>.pole:first-child{margin-top:0}
 .menu::after{content:"";flex:none;width:9px;height:9px;border:solid var(--ink);border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg)}.menu[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
 @media (max-width:900px){.st{max-width:none;white-space:nowrap}.st.bad{white-space:normal;max-width:150px}}
 @media (max-width:640px){.str .kn{flex-wrap:nowrap}.str .kn button{flex:1 1 0;padding:8px 5px;font-size:15.5px;white-space:normal;line-height:1.15}}
+.dal{margin-top:34px}
