@@ -12,7 +12,7 @@ async function start(){
   if(!kod)return stop('Ссылка неполная. Откройте её целиком, как прислали, или попросите прислать ещё раз.');
   try{
     const kl=await crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',enc.encode('c:'+kod)),'AES-GCM',false,['decrypt']);
-    const r=await fetch(''+(await hex('f:'+kod)).slice(0,12)+'.bin?v=fbdc5134');if(!r.ok)throw new Error('set');
+    const r=await fetch(''+(await hex('f:'+kod)).slice(0,12)+'.bin?v=0366c194');if(!r.ok)throw new Error('set');
     const b=new Uint8Array(await r.arrayBuffer());
     let raw;try{raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},kl,b.slice(12))}catch{return stop('Ссылка не подходит. Проверьте, что она скопирована целиком.')}
     B=JSON.parse(new TextDecoder().decode(raw));
